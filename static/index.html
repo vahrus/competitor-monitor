@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Мониторинг конкурентов — мультимодальный MVP</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="container">
+      <header class="header">
+        <div>
+          <h1>Мониторинг конкурентов</h1>
+          <p class="sub">
+            Текст + изображения + демо-парсинг URL через Selenium. Результаты — JSON.
+          </p>
+        </div>
+        <div class="header-actions">
+          <button class="ghost" id="btnHistory">История</button>
+          <button class="ghost" id="btnHealth">Health</button>
+        </div>
+      </header>
+
+      <main class="grid">
+        <section class="card">
+          <h2>1) Анализ конкурентного текста</h2>
+          <textarea id="textInput" placeholder="Вставьте текст конкурента…"></textarea>
+          <div class="row">
+            <button id="btnAnalyzeText">Проанализировать текст</button>
+            <button class="ghost" id="btnClearText">Очистить</button>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2>2) Анализ изображения</h2>
+          <div class="field">
+            <label for="imageInput">Файл (png/jpg/webp)</label>
+            <input id="imageInput" type="file" accept="image/*" />
+          </div>
+          <div class="field">
+            <label for="imageContext">Контекст (опционально)</label>
+            <input
+              id="imageContext"
+              type="text"
+              placeholder="Напр.: это баннер конкурента для доставки еды"
+            />
+          </div>
+          <div class="row">
+            <button id="btnAnalyzeImage">Проанализировать изображение</button>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2>3) Демо: парсинг сайта</h2>
+          <div class="field">
+            <label for="urlInput">URL</label>
+            <input id="urlInput" type="url" placeholder="https://example.com" />
+          </div>
+          <div class="row">
+            <button id="btnParse">Анализ сайта</button>
+          </div>
+          <p class="hint">
+            Примечание: Selenium потребует установленный Chrome и доступный ChromeDriver.
+          </p>
+        </section>
+
+        <section class="card result">
+          <div class="result-head">
+            <h2>Результат</h2>
+            <div class="result-actions">
+              <button class="ghost" id="btnCopy">Копировать</button>
+              <button class="ghost" id="btnClear">Очистить</button>
+            </div>
+          </div>
+          <div id="status" class="status"></div>
+          <div id="output" class="output output-rich"></div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <span>FastAPI • OpenAI • Selenium • История: последние 10 запросов</span>
+      </footer>
+    </div>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
